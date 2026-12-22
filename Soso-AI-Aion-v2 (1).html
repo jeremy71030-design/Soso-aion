@@ -1,0 +1,3507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<meta name="theme-color" content="#090910">
+
+<title>Soso-AI Aion v1.0.0</title>
+
+<style>
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  -webkit-tap-highlight-color:transparent;
+}
+
+:root{
+  color-scheme:dark;
+  --bg:#090910;
+  --panel:#12121e;
+  --surface:#1a192a;
+  --border:#302e45;
+  --purple:#9174ff;
+  --text:#f1efff;
+  --muted:#a19dbb;
+  --green:#40e49a;
+  --red:#ff758e;
+  --yellow:#ffbc60;
+}
+
+body{
+  height:100vh;
+  height:100dvh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:system-ui,sans-serif;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+button,textarea,select{
+  font:inherit;
+}
+
+button{
+  background:var(--surface);
+  color:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:13px 16px;
+  cursor:pointer;
+  transition:.18s;
+}
+
+button:active{
+  transform:scale(.97);
+}
+
+button:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+.primary{
+  background:linear-gradient(135deg,#987aff,#5935d0);
+  border:none;
+  font-weight:700;
+}
+
+.danger{
+  color:var(--red);
+}
+
+header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:16px;
+  background:#10101a;
+  border-bottom:1px solid var(--border);
+}
+
+.logo{
+  width:48px;
+  height:48px;
+  border-radius:16px;
+  background:linear-gradient(135deg,#a087ff,#4828b7);
+  display:grid;
+  place-items:center;
+  font-size:29px;
+  font-weight:900;
+  box-shadow:0 0 22px #754aff40;
+  flex-shrink:0;
+}
+
+.title{
+  flex:1;
+  min-width:0;
+}
+
+.title h1{
+  font-size:18px;
+}
+
+.title small{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.icon{
+  width:45px;
+  height:45px;
+  padding:0;
+  font-size:22px;
+  flex-shrink:0;
+}
+
+.statusbar{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:11px 16px;
+  border-bottom:1px solid var(--border);
+  background:#11111b;
+  font-size:12px;
+  color:var(--muted);
+}
+
+#dot{
+  height:9px;
+  width:9px;
+  border-radius:50%;
+  background:var(--yellow);
+  flex-shrink:0;
+}
+
+#dot.ready{
+  background:var(--green);
+  box-shadow:0 0 10px #40e49a70;
+}
+
+#dot.error{
+  background:var(--red);
+}
+
+#dot.busy{
+  background:var(--purple);
+  animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+  50%{opacity:.3}
+}
+
+#status{
+  flex:1;
+  overflow-wrap:anywhere;
+}
+
+.badge{
+  font-size:10px;
+  color:var(--yellow);
+  letter-spacing:1px;
+}
+
+main{
+  flex:1;
+  overflow-y:auto;
+  padding:16px;
+  background:radial-gradient(
+    ellipse at top,
+    #1b1231,
+    transparent 55%
+  );
+}
+
+.welcome{
+  text-align:center;
+  margin:28px auto;
+}
+
+.orb{
+  width:85px;
+  height:85px;
+  display:grid;
+  place-items:center;
+  margin:0 auto 20px;
+  border-radius:27px;
+  background:linear-gradient(135deg,#b099ff,#4b27bf);
+  box-shadow:0 0 55px #825bff44;
+  font-size:48px;
+  font-weight:900;
+  animation:float 4s infinite ease-in-out;
+}
+
+@keyframes float{
+  50%{transform:translateY(-7px)}
+}
+
+.welcome h2{
+  font-size:27px;
+  margin-bottom:9px;
+}
+
+.welcome p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.6;
+}
+
+.panel{
+  background:#151522;
+  padding:19px;
+  border:1px solid #34334b;
+  border-radius:22px;
+  max-width:620px;
+  margin:18px auto;
+}
+
+.panel h3{
+  font-size:17px;
+  margin-bottom:10px;
+}
+
+.panel p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+  margin-bottom:12px;
+}
+
+.panel button{
+  width:100%;
+  margin-top:10px;
+  font-size:14px;
+}
+
+.component{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+  font-size:12px;
+  padding:10px 0;
+  border-bottom:1px solid #29293b;
+}
+
+.component span:last-child{
+  color:var(--muted);
+  text-align:right;
+}
+
+.ok{
+  color:var(--green)!important;
+}
+
+.track{
+  height:8px;
+  margin-top:18px;
+  border-radius:12px;
+  overflow:hidden;
+  background:#2e2d45;
+}
+
+#progress{
+  width:0%;
+  height:100%;
+  border-radius:12px;
+  background:linear-gradient(90deg,#744afa,#bd9cff);
+  transition:width .2s;
+}
+
+#progressText{
+  color:#baa9fc;
+  font-size:12px;
+  margin-top:9px;
+  overflow-wrap:anywhere;
+}
+
+#error{
+  color:var(--red);
+  background:#ff345514;
+  border:1px solid #ff426543;
+  border-radius:12px;
+  padding:12px;
+  font-size:12px;
+  line-height:1.6;
+  margin-top:14px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+details{
+  margin-top:15px;
+}
+
+summary{
+  color:#bbaaff;
+  cursor:pointer;
+  font-size:13px;
+}
+
+details p{
+  margin-top:13px;
+}
+
+.suggestions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  max-width:620px;
+  margin:20px auto;
+}
+
+.suggestions button{
+  text-align:left;
+  line-height:1.5;
+  font-size:13px;
+}
+
+.message{
+  max-width:850px;
+  margin:0 auto 24px;
+  animation:appear .2s ease;
+}
+
+@keyframes appear{
+  from{
+    opacity:0;
+    transform:translateY(6px);
+  }
+}
+
+.author{
+  margin-bottom:7px;
+  font-size:13px;
+  color:#b29bff;
+  font-weight:700;
+}
+
+.user .author{
+  text-align:right;
+  color:#a8caff;
+}
+
+.content{
+  white-space:pre-wrap;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+  font-size:15px;
+}
+
+.user .content{
+  margin-left:auto;
+  width:fit-content;
+  max-width:90%;
+  background:#26203e;
+  border:1px solid #3d305e;
+  padding:13px 16px;
+  border-radius:17px 17px 3px 17px;
+}
+
+.copy{
+  font-size:11px;
+  margin-top:10px;
+  padding:6px 11px;
+  color:var(--muted);
+}
+
+.bottom{
+  background:#0e0e17;
+  border-top:1px solid var(--border);
+  padding:12px 14px;
+  padding-bottom:max(14px,env(safe-area-inset-bottom));
+}
+
+.composer{
+  display:flex;
+  align-items:flex-end;
+  padding:10px;
+  gap:8px;
+  border:1px solid #37364b;
+  background:#191925;
+  border-radius:22px;
+  max-width:850px;
+  margin:auto;
+}
+
+.composer:focus-within{
+  border-color:#8869ff;
+}
+
+textarea{
+  flex:1;
+  min-width:0;
+  padding:10px;
+  color:white;
+  background:transparent;
+  resize:none;
+  outline:none;
+  border:none;
+  max-height:140px;
+  font-size:16px;
+  line-height:1.5;
+}
+
+#send{
+  width:48px;
+  height:48px;
+  padding:0;
+  font-size:27px;
+  flex-shrink:0;
+}
+
+footer{
+  text-align:center;
+  font-size:10px;
+  margin-top:10px;
+  color:var(--muted);
+}
+
+#settings{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+  background:#000b;
+  z-index:100;
+}
+
+.settingsPanel{
+  width:100%;
+  max-width:500px;
+  max-height:90dvh;
+  overflow-y:auto;
+  background:#151523;
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:20px;
+}
+
+.settingsPanel h2{
+  margin-bottom:15px;
+  font-size:20px;
+}
+
+.settingsPanel p{
+  font-size:13px;
+  line-height:1.7;
+  color:var(--muted);
+}
+
+.settingsPanel button{
+  width:100%;
+  margin-top:10px;
+  font-size:14px;
+}
+
+select{
+  color:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:#222234;
+  padding:12px;
+  width:100%;
+  margin:10px 0 15px;
+}
+
+pre{
+  padding:13px;
+  border:1px solid #303047;
+  border-radius:12px;
+  background:#090910;
+  color:#a8ebc8;
+  font-size:12px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  margin:12px 0;
+}
+
+#diag{
+  max-height:220px;
+  overflow-y:auto;
+}
+
+.hidden{
+  display:none!important;
+}
+
+@media(max-width:390px){
+  header{
+    padding:12px;
+    gap:9px;
+  }
+
+  .logo{
+    width:42px;
+    height:42px;
+  }
+
+  .icon{
+    width:39px;
+    height:39px;
+  }
+
+  .title h1{
+    font-size:16px;
+  }
+
+  .suggestions{
+    grid-template-columns:1fr;
+  }
+
+  .badge{
+    font-size:9px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">A</div>
+
+  <div class="title">
+    <h1>Soso-AI Aion</h1>
+    <small>v1.0.0 · Offline Edition</small>
+  </div>
+
+  <button class="icon" id="newChat">＋</button>
+
+  <button class="icon" id="settingsOpen">⚙</button>
+
+</header>
+
+<div class="statusbar">
+
+  <div id="dot"></div>
+
+  <span id="status">Motor apagado</span>
+
+  <span class="badge">EXPERIMENTAL</span>
+
+</div>
+
+<main id="chat">
+
+  <section id="welcome" class="welcome">
+
+    <div class="orb">A</div>
+
+    <h2>Hola, soy Aion.</h2>
+
+    <p>
+      Inteligencia artificial local.<br>
+      Tu dispositivo, tu asistente.
+    </p>
+
+  </section>
+
+  <section class="panel" id="installer">
+
+    <h3>🧠 Motor neuronal</h3>
+
+    <p>
+      Qwen2.5-0.5B-Instruct · GGUF<br>
+      Procesamiento local mediante CPU.
+      La primera instalación requiere varios
+      cientos de MB.
+    </p>
+
+    <div class="component">
+      <span>Motor JavaScript</span>
+      <span id="jsState">Pendiente</span>
+    </div>
+
+    <div class="component">
+      <span>Motor WebAssembly</span>
+      <span id="wasmState">Pendiente</span>
+    </div>
+
+    <div class="component">
+      <span>Modelo neuronal</span>
+      <span id="modelState">Pendiente</span>
+    </div>
+
+    <button class="primary" id="start">
+      Instalar e iniciar Aion
+    </button>
+
+    <button id="importModel">
+      📂 Importar modelo GGUF
+    </button>
+
+    <button id="cancel" class="hidden">
+      Cancelar descarga
+    </button>
+
+    <div id="progressBox" class="hidden">
+
+      <div class="track">
+        <div id="progress"></div>
+      </div>
+
+      <div id="progressText"></div>
+
+    </div>
+
+    <div id="error" class="hidden"></div>
+
+    <details>
+
+      <summary>Instalación manual avanzada</summary>
+
+      <p>
+        Permite utilizar archivos locales del motor
+        cuando el navegador bloquea los servidores
+        de descarga. El JavaScript debe ser un módulo
+        ESM autónomo de Wllama y el WASM debe
+        corresponder a la misma versión.
+      </p>
+
+      <button id="importJS">
+        Importar motor .mjs
+      </button>
+
+      <button id="importWasm">
+        Importar motor .wasm
+      </button>
+
+    </details>
+
+    <input type="file" id="fileModel"
+    accept=".gguf" hidden>
+
+    <input type="file" id="fileJS"
+    accept=".js,.mjs" hidden>
+
+    <input type="file" id="fileWasm"
+    accept=".wasm" hidden>
+
+  </section>
+
+  <section class="suggestions" id="suggestions">
+
+    <button data-prompt="Explícame cómo funciona el universo.">
+      🌌 Explorar el universo
+    </button>
+
+    <button data-prompt="Escribe una historia original de aventuras.">
+      📖 Crear una historia
+    </button>
+
+    <button data-prompt="Enséñame a programar en JavaScript.">
+      💻 Programación
+    </button>
+
+    <button data-prompt="Dame cinco ideas para una aplicación móvil.">
+      💡 Generar ideas
+    </button>
+
+  </section>
+
+  <div id="messages"></div>
+
+</main>
+
+<div class="bottom">
+
+  <div class="composer">
+
+    <textarea
+      id="input"
+      rows="1"
+      placeholder="Escribe un mensaje…"
+    ></textarea>
+
+    <button class="primary" id="send">↑</button>
+
+  </div>
+
+  <footer>
+    Aion v1.0.0 · IA experimental local · Puede equivocarse
+  </footer>
+
+</div>
+
+<div id="settings" class="hidden">
+
+  <section class="settingsPanel">
+
+    <h2>Configuración</h2>
+
+    <p>
+      Soso-AI Aion v1.0.0<br>
+      Motor: Wllama / llama.cpp<br>
+      Dispositivo: CPU<br>
+      Hilos: 1<br>
+      Contexto: 1024 tokens
+    </p>
+
+    <br>
+
+    <p>Personalidad</p>
+
+    <select id="personality">
+      <option value="general">🧠 General</option>
+      <option value="code">💻 Programador</option>
+      <option value="teacher">📚 Profesor</option>
+      <option value="creative">🎨 Creativo</option>
+      <option value="science">🔬 Científico</option>
+    </select>
+
+    <p>Longitud de respuesta</p>
+
+    <select id="length">
+      <option value="64">64 tokens · Ahorro</option>
+      <option value="128" selected>128 tokens · Normal</option>
+      <option value="256">256 tokens · Extendido</option>
+    </select>
+
+    <p>Creatividad</p>
+
+    <select id="temperature">
+      <option value="0.3">Preciso</option>
+      <option value="0.65" selected>Equilibrado</option>
+      <option value="0.9">Creativo</option>
+    </select>
+
+    <p id="storageInfo"></p>
+
+    <button id="exportChat">
+      Exportar conversación
+    </button>
+
+    <button id="unload">
+      Liberar memoria RAM
+    </button>
+
+    <button id="diagnostic">
+      Mostrar diagnóstico
+    </button>
+
+    <pre id="diag" class="hidden"></pre>
+
+    <button id="clearChat" class="danger">
+      Borrar conversación
+    </button>
+
+    <button id="deleteModel" class="danger">
+      Eliminar modelo descargado
+    </button>
+
+    <button id="deleteEngine" class="danger">
+      Eliminar motor descargado
+    </button>
+
+    <button class="primary" id="settingsClose">
+      Cerrar
+    </button>
+
+  </section>
+
+</div>
+
+<script type="module">
+
+// =====================================================
+// SOSO-AI AION v1.0.0
+// EXPERIMENTAL - OFFLINE EDITION
+// =====================================================
+
+const $ = id => document.getElementById(id);
+
+const chat = $("chat");
+
+const input = $("input");
+
+const MODEL_URL =
+  "https://huggingface.co/Qwen/" +
+  "Qwen2.5-0.5B-Instruct-GGUF/" +
+  "resolve/main/" +
+  "qwen2.5-0.5b-instruct-q4_k_m.gguf";
+
+const DB_NAME = "AionOfflineStableV2";
+
+const CHAT_KEY = "aion-chat-stable-v2";
+
+const DIAG_KEY = "aion-diag-stable-v2";
+
+const CONTEXT = 1024;
+
+let database = null;
+
+let engine = null;
+
+let ready = false;
+
+let loading = false;
+
+let generating = false;
+
+let cancelled = false;
+
+let controller = null;
+
+let generationControl = null;
+
+let wasmURL = null;
+
+let currentStage = "Inicio";
+
+let sessionModel = null;
+
+let sessionJS = null;
+
+let sessionWasm = null;
+
+let sessionVersion = null;
+
+let conversation = [];
+
+let diagnostics = [];
+
+const SYSTEM = `
+Eres Soso-AI Aion v1.0.0 Experimental.
+Eres un asistente de inteligencia artificial local.
+Responde en español salvo que se solicite otro idioma.
+Sé claro, útil, preciso y natural.
+No inventes información desconocida.
+No afirmes tener acceso a Internet.
+Evita repetir tu identidad.
+Responde directamente a la solicitud.
+`.trim();
+
+const modes = {
+
+  general:
+    "Actúa como asistente general.",
+
+  code:
+    "Especialízate en programación y código funcional.",
+
+  teacher:
+    "Explica conceptos con ejemplos sencillos.",
+
+  creative:
+    "Crea historias e ideas originales.",
+
+  science:
+    "Prioriza la precisión científica."
+
+};
+
+// =====================================================
+// MEMORIA LOCAL
+// =====================================================
+
+function readLocal(key,fallback){
+
+  try{
+
+    return JSON.parse(
+      localStorage.getItem(key) || "null"
+    ) ?? fallback;
+
+  }catch{
+
+    return fallback;
+
+  }
+
+}
+
+function saveLocal(key,value){
+
+  try{
+
+    localStorage.setItem(
+      key,
+      JSON.stringify(value)
+    );
+
+  }catch{}
+
+}
+
+const oldChat = readLocal(CHAT_KEY,[]);
+
+if(Array.isArray(oldChat)){
+
+  conversation = oldChat.filter(item=>
+
+    item &&
+
+    ["user","assistant"].includes(item.role) &&
+
+    typeof item.content === "string"
+
+  ).slice(-60);
+
+}
+
+const oldLogs = readLocal(DIAG_KEY,[]);
+
+if(Array.isArray(oldLogs)){
+
+  diagnostics = oldLogs.slice(-40);
+
+}
+
+function saveChat(){
+
+  saveLocal(
+    CHAT_KEY,
+    conversation.slice(-60)
+  );
+
+}
+
+// =====================================================
+// DIAGNÓSTICO
+// =====================================================
+
+function log(text){
+
+  const line =
+
+    new Date().toLocaleTimeString() +
+
+    " · " +
+
+    text;
+
+  diagnostics.push(line);
+
+  if(diagnostics.length > 50){
+
+    diagnostics.shift();
+
+  }
+
+  saveLocal(DIAG_KEY,diagnostics);
+
+  $("diag").textContent = diagnostics.join("\n");
+
+  console.log("[AION]",text);
+
+}
+
+function errorText(error){
+
+  return error instanceof Error
+
+    ? error.message
+
+    : String(error);
+
+}
+
+window.addEventListener("error",event=>{
+
+  log("JavaScript: " + event.message);
+
+});
+
+window.addEventListener("unhandledrejection",event=>{
+
+  log("Promesa: " + errorText(event.reason));
+
+});
+
+// =====================================================
+// BASE DE DATOS INDEXEDDB
+// =====================================================
+
+function getDB(){
+
+  if(database) return database;
+
+  database = new Promise((resolve,reject)=>{
+
+    if(!window.indexedDB){
+
+      reject(
+        new Error("IndexedDB no está disponible.")
+      );
+
+      return;
+
+    }
+
+    const request = indexedDB.open(DB_NAME,1);
+
+    request.onupgradeneeded = ()=>{
+
+      const db = request.result;
+
+      if(!db.objectStoreNames.contains("files")){
+
+        db.createObjectStore("files");
+
+      }
+
+    };
+
+    request.onsuccess = ()=>{
+
+      resolve(request.result);
+
+    };
+
+    request.onerror = ()=>{
+
+      reject(request.error);
+
+    };
+
+    request.onblocked = ()=>{
+
+      reject(
+        new Error("Almacenamiento bloqueado.")
+      );
+
+    };
+
+  });
+
+  return database;
+
+}
+
+async function dbRead(key){
+
+  try{
+
+    const db = await getDB();
+
+    return await new Promise((resolve,reject)=>{
+
+      const transaction = db.transaction(
+        "files",
+        "readonly"
+      );
+
+      const request = transaction
+        .objectStore("files")
+        .get(key);
+
+      request.onsuccess = ()=>resolve(request.result);
+
+      request.onerror = ()=>reject(request.error);
+
+    });
+
+  }catch{
+
+    return null;
+
+  }
+
+}
+
+async function dbSave(key,value){
+
+  try{
+
+    const db = await getDB();
+
+    await new Promise((resolve,reject)=>{
+
+      const transaction = db.transaction(
+        "files",
+        "readwrite"
+      );
+
+      transaction.objectStore("files").put(
+        value,
+        key
+      );
+
+      transaction.oncomplete = resolve;
+
+      transaction.onabort = ()=>{
+
+        reject(
+          transaction.error ||
+          new Error("No se pudo guardar.")
+        );
+
+      };
+
+    });
+
+    return true;
+
+  }catch(error){
+
+    log(
+      "Almacenamiento de " +
+      key +
+      ": " +
+      errorText(error)
+    );
+
+    return false;
+
+  }
+
+}
+
+async function dbRemove(key){
+
+  const db = await getDB();
+
+  await new Promise((resolve,reject)=>{
+
+    const transaction = db.transaction(
+      "files",
+      "readwrite"
+    );
+
+    transaction.objectStore("files").delete(key);
+
+    transaction.oncomplete = resolve;
+
+    transaction.onabort = ()=>{
+
+      reject(transaction.error);
+
+    };
+
+  });
+
+}
+
+// =====================================================
+// INTERFAZ
+// =====================================================
+
+function setStatus(text,type=""){
+
+  $("status").textContent = text;
+
+  $("dot").className = type;
+
+}
+
+function setProgress(value,text){
+
+  currentStage = text;
+
+  $("progressBox").classList.remove("hidden");
+
+  $("progress").style.width =
+
+    Math.max(0,Math.min(100,value)) + "%";
+
+  $("progressText").textContent = text;
+
+}
+
+function showError(text){
+
+  $("installer").classList.remove("hidden");
+
+  $("error").classList.remove("hidden");
+
+  $("error").textContent = text;
+
+  log(text);
+
+}
+
+function hideError(){
+
+  $("error").classList.add("hidden");
+
+  $("error").textContent = "";
+
+}
+
+function markComponent(id,available,text){
+
+  $(id).textContent = text || (
+
+    available ? "Disponible ✓" : "Pendiente"
+
+  );
+
+  $(id).classList.toggle("ok",available);
+
+}
+
+function controls(){
+
+  const locked = loading || generating;
+
+  [
+    "start",
+    "importModel",
+    "importJS",
+    "importWasm",
+    "newChat",
+    "clearChat",
+    "unload",
+    "deleteModel",
+    "deleteEngine"
+  ].forEach(id=>{
+
+    $(id).disabled = locked;
+
+  });
+
+  $("send").disabled = loading;
+
+  $("send").textContent = generating ? "■" : "↑";
+
+}
+
+function scrollDown(){
+
+  chat.scrollTop = chat.scrollHeight;
+
+}
+
+function renderText(element,text){
+
+  element.replaceChildren();
+
+  const parts = text.split("```");
+
+  parts.forEach((part,index)=>{
+
+    if(index % 2 === 1){
+
+      const pre = document.createElement("pre");
+
+      pre.textContent = part;
+
+      element.appendChild(pre);
+
+    }else{
+
+      const pieces = part.split(
+        /(\*\*[\s\S]*?\*\*)/g
+      );
+
+      for(const piece of pieces){
+
+        if(
+          piece.startsWith("**") &&
+          piece.endsWith("**")
+        ){
+
+          const bold = document.createElement("strong");
+
+          bold.textContent = piece.slice(2,-2);
+
+          element.appendChild(bold);
+
+        }else{
+
+          element.appendChild(
+            document.createTextNode(piece)
+          );
+
+        }
+
+      }
+
+    }
+
+  });
+
+}
+
+function addMessage(role,text){
+
+  $("welcome").classList.add("hidden");
+
+  $("suggestions").classList.add("hidden");
+
+  const box = document.createElement("article");
+
+  box.className = "message " + role;
+
+  const author = document.createElement("div");
+
+  author.className = "author";
+
+  author.textContent =
+
+    role === "user" ? "Tú" : "Soso-AI Aion";
+
+  const body = document.createElement("div");
+
+  body.className = "content";
+
+  renderText(body,text);
+
+  box.append(author,body);
+
+  if(role === "assistant"){
+
+    const copy = document.createElement("button");
+
+    copy.className = "copy";
+
+    copy.textContent = "Copiar";
+
+    copy.onclick = async ()=>{
+
+      try{
+
+        await navigator.clipboard.writeText(
+          body.innerText
+        );
+
+        copy.textContent = "Copiado ✓";
+
+        setTimeout(()=>{
+
+          copy.textContent = "Copiar";
+
+        },1500);
+
+      }catch{
+
+        copy.textContent = "No disponible";
+
+      }
+
+    };
+
+    box.appendChild(copy);
+
+  }
+
+  $("messages").appendChild(box);
+
+  scrollDown();
+
+  return body;
+
+}
+
+// =====================================================
+// VERIFICACIÓN DE RECURSOS
+// =====================================================
+
+async function validateGGUF(file){
+
+  if(!(file instanceof Blob)){
+
+    throw new Error(
+      "El modelo no es un archivo válido."
+    );
+
+  }
+
+  if(file.size < 1048576){
+
+    throw new Error(
+      "El archivo GGUF está incompleto."
+    );
+
+  }
+
+  const signature = await file.slice(0,4).text();
+
+  if(signature !== "GGUF"){
+
+    throw new Error(
+      "El archivo no contiene un modelo GGUF."
+    );
+
+  }
+
+}
+
+async function validateWasm(file){
+
+  if(!(file instanceof Blob)){
+
+    throw new Error("WASM no disponible.");
+
+  }
+
+  const bytes = new Uint8Array(
+
+    await file.slice(0,4).arrayBuffer()
+
+  );
+
+  if(
+    bytes[0] !== 0 ||
+    bytes[1] !== 97 ||
+    bytes[2] !== 115 ||
+    bytes[3] !== 109
+  ){
+
+    throw new Error(
+      "El archivo WebAssembly no es válido."
+    );
+
+  }
+
+}
+
+// =====================================================
+// CARGA DE MÓDULOS LOCALES
+// =====================================================
+
+async function importSource(source){
+
+  const blob = new Blob(
+
+    [source],
+
+    {type:"text/javascript"}
+
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  try{
+
+    const module = await import(url);
+
+    if(typeof module.Wllama !== "function"){
+
+      throw new Error(
+        "El módulo no exporta Wllama."
+      );
+
+    }
+
+    return module;
+
+  }finally{
+
+    URL.revokeObjectURL(url);
+
+  }
+
+}
+
+// =====================================================
+// DESCARGAS CON DIAGNÓSTICO
+// =====================================================
+
+async function fetchChecked(url,timeout=30000){
+
+  const localController = new AbortController();
+
+  const globalSignal = controller?.signal;
+
+  const abort = ()=>localController.abort();
+
+  if(globalSignal?.aborted){
+
+    throw new DOMException(
+      "Descarga cancelada",
+      "AbortError"
+    );
+
+  }
+
+  globalSignal?.addEventListener(
+    "abort",
+    abort,
+    {once:true}
+  );
+
+  const timer = setTimeout(
+    ()=>localController.abort(),
+    timeout
+  );
+
+  try{
+
+    const response = await fetch(url,{
+
+      signal:localController.signal,
+
+      credentials:"omit"
+
+    });
+
+    if(!response.ok){
+
+      throw new Error(
+        "HTTP " + response.status + " · " + url
+      );
+
+    }
+
+    return response;
+
+  }finally{
+
+    clearTimeout(timer);
+
+    globalSignal?.removeEventListener(
+      "abort",
+      abort
+    );
+
+  }
+
+}
+
+async function downloadFile(
+  url,
+  label,
+  start,
+  end
+){
+
+  const response = await fetch(url,{
+
+    credentials:"omit",
+
+    signal:controller.signal
+
+  });
+
+  if(!response.ok){
+
+    throw new Error(
+      label + ": HTTP " + response.status
+    );
+
+  }
+
+  if(!response.body){
+
+    return response.blob();
+
+  }
+
+  const size = Number(
+
+    response.headers.get("content-length")
+
+  ) || 0;
+
+  const reader = response.body.getReader();
+
+  let received = 0;
+
+  let lastUpdate = 0;
+
+  const stream = new ReadableStream({
+
+    async pull(target){
+
+      const {done,value} = await reader.read();
+
+      if(done){
+
+        target.close();
+
+        return;
+
+      }
+
+      received += value.byteLength;
+
+      const now = Date.now();
+
+      if(now-lastUpdate > 250){
+
+        lastUpdate = now;
+
+        const currentMB = (
+
+          received/1048576
+
+        ).toFixed(1);
+
+        const totalMB = (
+
+          size/1048576
+
+        ).toFixed(1);
+
+        const ratio = size
+
+          ? Math.min(1,received/size)
+
+          : 0;
+
+        setProgress(
+
+          start+(end-start)*ratio,
+
+          label + " · " +
+
+          currentMB +
+
+          (size ? " / " + totalMB : "") +
+
+          " MB"
+
+        );
+
+      }
+
+      target.enqueue(value);
+
+    },
+
+    cancel(reason){
+
+      return reader.cancel(reason);
+
+    }
+
+  });
+
+  return new Response(stream).blob();
+
+}
+
+// =====================================================
+// DETECCIÓN DE VERSIONES DISPONIBLES
+// =====================================================
+
+async function resolveVersion(){
+
+  // Versión fija de prueba: la 2.4.0 falló al crear el Worker.
+  return "2.3.1";
+
+  if(sessionVersion){
+
+    return sessionVersion;
+
+  }
+
+  const stored = await dbRead("version");
+
+  if(
+    typeof stored === "string" &&
+    /^2\.\d+\.\d+$/.test(stored)
+  ){
+
+    sessionVersion = stored;
+
+    return stored;
+
+  }
+
+  const providers = [
+
+    "https://cdn.jsdelivr.net/npm/" +
+    "@wllama/wllama@2/package.json",
+
+    "https://unpkg.com/" +
+    "@wllama/wllama@2/package.json",
+
+    "https://registry.npmjs.org/" +
+    "@wllama%2fwllama"
+
+  ];
+
+  for(const url of providers){
+
+    if(cancelled){
+
+      throw new Error("Cancelado.");
+
+    }
+
+    try{
+
+      const response = await fetchChecked(url,15000);
+
+      const data = await response.json();
+
+      let version = data.version;
+
+      if(!version && data.versions){
+
+        const versions = Object.keys(data.versions)
+
+          .filter(v=>/^2\.\d+\.\d+$/.test(v))
+
+          .sort((a,b)=>
+
+            b.localeCompare(
+              a,
+              undefined,
+              {numeric:true}
+            )
+
+          );
+
+        version = versions[0];
+
+      }
+
+      if(
+        typeof version === "string" &&
+        /^2\.\d+\.\d+$/.test(version)
+      ){
+
+        sessionVersion = version;
+
+        await dbSave("version",version);
+
+        log("Versión detectada: " + version);
+
+        return version;
+
+      }
+
+    }catch(error){
+
+      log(
+        "Detección de versión: " +
+        errorText(error)
+      );
+
+    }
+
+  }
+
+  throw new Error(
+
+    "No fue posible consultar una versión de Wllama. " +
+
+    "El editor puede estar bloqueando conexiones externas."
+
+  );
+
+}
+
+// =====================================================
+// MOTOR JAVASCRIPT
+// =====================================================
+
+async function loadJavaScript(){
+
+  setProgress(3,"Preparando motor JavaScript…");
+
+  const saved = sessionJS || await dbRead("js231");
+
+  if(typeof saved === "string"){
+
+    try{
+
+      const module = await importSource(saved);
+
+      log("Motor JavaScript cargado localmente");
+
+      markComponent(
+        "jsState",
+        true,
+        "Local ✓"
+      );
+
+      return module;
+
+    }catch(error){
+
+      log(
+        "Motor guardado incompatible: " +
+        errorText(error)
+      );
+
+    }
+
+  }
+
+  const version = await resolveVersion();
+
+  const packageName =
+
+    "@wllama/wllama@" + version;
+
+  const sources = [
+
+    "https://esm.sh/" +
+    packageName +
+    "?bundle&target=es2022",
+
+    "https://cdn.jsdelivr.net/npm/" +
+    packageName +
+    "/+esm"
+
+  ];
+
+  for(const url of sources){
+
+    if(cancelled){
+
+      throw new Error("Cancelado.");
+
+    }
+
+    try{
+
+      log("Obteniendo módulo: " + url);
+
+      const response = await fetchChecked(url);
+
+      let source = await response.text();
+
+      // Algunos CDN devuelven un pequeño módulo
+      // que únicamente reexporta el archivo real.
+
+      const match = source.match(
+
+        /export\s*\*\s*from\s*["']([^"']+)["']/
+
+      );
+
+      if(match && source.length < 12000){
+
+        const realURL = new URL(
+
+          match[1],
+
+          response.url
+
+        );
+
+        if(realURL.protocol !== "https:"){
+
+          throw new Error(
+            "Dirección de módulo no válida."
+          );
+
+        }
+
+        const bundle = await fetchChecked(
+
+          realURL.href
+
+        );
+
+        source = await bundle.text();
+
+      }
+
+      const module = await importSource(source);
+
+      sessionJS = source;
+
+      const stored = await dbSave("js231",source);
+
+      markComponent(
+
+        "jsState",
+
+        true,
+
+        stored ? "Guardado ✓" : "En memoria ✓"
+
+      );
+
+      log("Motor JavaScript preparado");
+
+      return module;
+
+    }catch(error){
+
+      log(
+        "Proveedor JavaScript: " +
+        errorText(error)
+      );
+
+    }
+
+  }
+
+  // Alternativa: importar directamente el paquete
+  // ESM publicado, permitiendo al navegador resolver
+  // las dependencias relativas del paquete.
+
+  const directSources = [
+
+    "https://cdn.jsdelivr.net/npm/" +
+    packageName +
+    "/esm/index.js",
+
+    "https://unpkg.com/" +
+    packageName +
+    "/esm/index.js",
+
+    "https://esm.sh/" +
+    packageName +
+    "?bundle"
+
+  ];
+
+  for(const url of directSources){
+
+    if(cancelled){
+
+      throw new Error("Cancelado.");
+
+    }
+
+    try{
+
+      log("Importación directa: " + url);
+
+      const module = await import(url);
+
+      if(typeof module.Wllama === "function"){
+
+        markComponent(
+          "jsState",
+          true,
+          "En línea ✓"
+        );
+
+        log(
+          "Importación directa correcta. " +
+          "Persistencia offline no confirmada."
+        );
+
+        return module;
+
+      }
+
+    }catch(error){
+
+      log(errorText(error));
+
+    }
+
+  }
+
+  throw new Error(
+
+    "No se pudo cargar Wllama. Ningún proveedor " +
+
+    "respondió con un módulo compatible. " +
+
+    "La instalación manual permite importar " +
+
+    "un módulo .mjs autónomo."
+
+  );
+
+}
+
+// =====================================================
+// MOTOR WASM
+// =====================================================
+
+async function loadWasm(){
+
+  setProgress(12,"Preparando WebAssembly…");
+
+  let file = sessionWasm || await dbRead("wasm231");
+
+  if(file instanceof Blob){
+
+    try{
+
+      await validateWasm(file);
+
+      markComponent(
+        "wasmState",
+        true,
+        "Local ✓"
+      );
+
+      return file;
+
+    }catch(error){
+
+      log(
+        "WASM guardado: " +
+        errorText(error)
+      );
+
+    }
+
+  }
+
+  const version = await resolveVersion();
+
+  const path =
+
+    "@wllama/wllama@" +
+
+    version +
+
+    "/esm/single-thread/wllama.wasm";
+
+  const providers = [
+
+    "https://cdn.jsdelivr.net/npm/" + path,
+
+    "https://unpkg.com/" + path
+
+  ];
+
+  for(const url of providers){
+
+    if(cancelled){
+
+      throw new Error("Cancelado.");
+
+    }
+
+    try{
+
+      file = await downloadFile(
+
+        url,
+
+        "Motor WASM",
+
+        12,
+
+        23
+
+      );
+
+      await validateWasm(file);
+
+      sessionWasm = file;
+
+      const stored = await dbSave("wasm231",file);
+
+      markComponent(
+
+        "wasmState",
+
+        true,
+
+        stored ? "Guardado ✓" : "En memoria ✓"
+
+      );
+
+      log("WebAssembly preparado");
+
+      return file;
+
+    }catch(error){
+
+      log(
+        "Descarga WASM: " +
+        errorText(error)
+      );
+
+    }
+
+  }
+
+  throw new Error(
+
+    "No se pudo obtener el archivo " +
+
+    "single-thread/wllama.wasm correspondiente " +
+
+    "a la versión del motor."
+
+  );
+
+}
+
+// =====================================================
+// MODELO NEURONAL
+// =====================================================
+
+async function loadNeuralModel(){
+
+  setProgress(25,"Buscando modelo neuronal…");
+
+  let file = sessionModel || await dbRead("model");
+
+  if(file instanceof Blob){
+
+    try{
+
+      await validateGGUF(file);
+
+      markComponent(
+
+        "modelState",
+
+        true,
+
+        (file.size/1048576).toFixed(0) + " MB ✓"
+
+      );
+
+      log("Modelo local encontrado");
+
+      return file;
+
+    }catch(error){
+
+      log("Modelo guardado no válido.");
+
+    }
+
+  }
+
+  file = await downloadFile(
+
+    MODEL_URL,
+
+    "Qwen2.5 0.5B",
+
+    25,
+
+    88
+
+  );
+
+  await validateGGUF(file);
+
+  sessionModel = file;
+
+  setProgress(89,"Guardando modelo localmente…");
+
+  const stored = await dbSave("model",file);
+
+  if(stored){
+
+    await dbSave("modelInfo",{
+
+      name:"Qwen2.5-0.5B-Instruct",
+
+      size:file.size
+
+    });
+
+  }
+
+  markComponent(
+
+    "modelState",
+
+    true,
+
+    (file.size/1048576).toFixed(0) +
+
+    (stored ? " MB ✓" : " MB · Temporal")
+
+  );
+
+  return file;
+
+}
+
+// =====================================================
+// LIBERACIÓN DE MEMORIA
+// =====================================================
+
+async function releaseEngine(){
+
+  ready = false;
+
+  const previous = engine;
+
+  engine = null;
+
+  if(previous){
+
+    try{
+
+      await previous.exit();
+
+    }catch(error){
+
+      log(
+        "Liberación: " +
+        errorText(error)
+      );
+
+    }
+
+  }
+
+  if(wasmURL){
+
+    URL.revokeObjectURL(wasmURL);
+
+    wasmURL = null;
+
+  }
+
+}
+
+// =====================================================
+// INICIAR AION
+// =====================================================
+
+async function startAI(){
+
+  if(ready || loading || generating){
+
+    return;
+
+  }
+
+  loading = true;
+
+  cancelled = false;
+
+  controller = new AbortController();
+
+  controls();
+
+  hideError();
+
+  $("cancel").classList.remove("hidden");
+
+  setStatus("Preparando Aion…","busy");
+
+  try{
+
+    if(typeof WebAssembly === "undefined"){
+
+      throw new Error(
+
+        "Este navegador no permite WebAssembly."
+
+      );
+
+    }
+
+    if(typeof Worker === "undefined"){
+
+      throw new Error(
+
+        "Este navegador no permite Web Workers."
+
+      );
+
+    }
+
+    setProgress(1,"Comprobando compatibilidad…");
+
+    const test = new Uint8Array([
+
+      0,97,115,109,1,0,0,0
+
+    ]);
+
+    await WebAssembly.compile(test);
+
+    // Verifica si el editor permite crear Workers
+    // desde recursos locales Blob.
+
+    const testURL = URL.createObjectURL(
+
+      new Blob(
+
+        ["self.postMessage('OK');"],
+
+        {type:"text/javascript"}
+
+      )
+
+    );
+
+    let testWorker;
+
+    try{
+
+      await new Promise((resolve,reject)=>{
+
+        const timer = setTimeout(()=>{
+
+          reject(
+            new Error("El Worker de prueba no responde.")
+          );
+
+        },7000);
+
+        testWorker = new Worker(testURL);
+
+        testWorker.onmessage = ()=>{
+
+          clearTimeout(timer);
+
+          resolve();
+
+        };
+
+        testWorker.onerror = ()=>{
+
+          clearTimeout(timer);
+
+          reject(
+            new Error("El editor bloqueó los Workers.")
+          );
+
+        };
+
+      });
+
+    }finally{
+
+      testWorker?.terminate();
+
+      URL.revokeObjectURL(testURL);
+
+    }
+
+    log("Worker y WASM básicos disponibles");
+
+    try{
+
+      if(navigator.storage?.persist){
+
+        const persisted =
+          await navigator.storage.persist();
+
+        log(
+          "Almacenamiento persistente: " +
+          persisted
+        );
+
+      }
+
+    }catch{}
+
+    const {Wllama} = await loadJavaScript();
+
+    if(cancelled) throw new Error("Cancelado.");
+
+    const wasm = await loadWasm();
+
+    if(cancelled) throw new Error("Cancelado.");
+
+    const model = await loadNeuralModel();
+
+    if(cancelled) throw new Error("Cancelado.");
+
+    $("cancel").classList.add("hidden");
+
+    setProgress(91,"Inicializando llama.cpp…");
+
+    wasmURL = URL.createObjectURL(
+
+      new Blob(
+
+        [wasm],
+
+        {type:"application/wasm"}
+
+      )
+
+    );
+
+    engine = new Wllama({
+
+      "single-thread/wllama.wasm":wasmURL
+
+    });
+
+    setProgress(95,"Cargando red neuronal en RAM…");
+
+    log("Inicio de carga neuronal");
+
+    await engine.loadModel(
+
+      [model],
+
+      {
+
+        n_ctx:CONTEXT,
+
+        n_threads:1,
+
+        n_batch:32,
+
+        n_ubatch:32
+
+      }
+
+    );
+
+    ready = true;
+
+    setProgress(100,"Aion preparado");
+
+    setStatus(
+      "Aion operativo · CPU local",
+      "ready"
+    );
+
+    $("installer").classList.add("hidden");
+
+    $("start").textContent = "Iniciar Aion";
+
+    log("Modelo neuronal preparado");
+
+    input.focus();
+
+  }catch(error){
+
+    const failedStage = currentStage;
+
+    await releaseEngine();
+
+    if(cancelled || error.name === "AbortError"){
+
+      setStatus("Instalación cancelada");
+
+      $("progressBox").classList.add("hidden");
+
+    }else{
+
+      const message = errorText(error);
+
+      setStatus("Error de instalación","error");
+
+      showError(
+
+        "Etapa: " +
+
+        failedStage +
+
+        "\n\n" +
+
+        message
+
+      );
+
+    }
+
+    $("start").textContent = "Reintentar inicio";
+
+  }finally{
+
+    loading = false;
+
+    controller = null;
+
+    $("cancel").classList.add("hidden");
+
+    controls();
+
+    inspectStorage();
+
+  }
+
+}
+
+// =====================================================
+// CONTEXTO NEURONAL QWEN
+// =====================================================
+
+function sanitize(text){
+
+  return String(text)
+
+    .replaceAll("<|im_start|>","")
+
+    .replaceAll("<|im_end|>","")
+
+    .replaceAll("<|endoftext|>","");
+
+}
+
+function formatPrompt(messages){
+
+  return messages.map(item=>
+
+    "<|im_start|>" +
+
+    item.role +
+
+    "\n" +
+
+    sanitize(item.content) +
+
+    "<|im_end|>\n"
+
+  ).join("") +
+
+  "<|im_start|>assistant\n";
+
+}
+
+async function buildPrompt(text,maxTokens){
+
+  const system = {
+
+    role:"system",
+
+    content:
+
+      SYSTEM +
+
+      "\n" +
+
+      modes[$("personality").value]
+
+  };
+
+  const current = {
+
+    role:"user",
+
+    content:text
+
+  };
+
+  const limit = CONTEXT - maxTokens - 32;
+
+  let selected = [];
+
+  let prompt = formatPrompt([system,current]);
+
+  const tokens = await engine.tokenize(
+
+    prompt,
+
+    true
+
+  );
+
+  if(tokens.length > limit){
+
+    throw new Error(
+
+      "El mensaje supera el contexto neuronal disponible."
+
+    );
+
+  }
+
+  for(
+
+    let i=conversation.length-1;
+
+    i>=1;
+
+    i-=2
+
+  ){
+
+    const user = conversation[i-1];
+
+    const assistant = conversation[i];
+
+    if(
+      user.role !== "user" ||
+      assistant.role !== "assistant"
+    ){
+
+      continue;
+
+    }
+
+    const candidate = [
+
+      user,
+
+      assistant,
+
+      ...selected
+
+    ];
+
+    const candidatePrompt = formatPrompt([
+
+      system,
+
+      ...candidate,
+
+      current
+
+    ]);
+
+    const candidateTokens = await engine.tokenize(
+
+      candidatePrompt,
+
+      true
+
+    );
+
+    if(candidateTokens.length > limit){
+
+      break;
+
+    }
+
+    selected = candidate;
+
+    prompt = candidatePrompt;
+
+  }
+
+  return prompt;
+
+}
+
+function cleanText(text){
+
+  return String(text || "")
+
+    .split("<|im_end|>")[0]
+
+    .split("<|im_start|>")[0]
+
+    .split("<|endoftext|>")[0]
+
+    .trimStart();
+
+}
+
+// =====================================================
+// GENERACIÓN DE RESPUESTAS
+// =====================================================
+
+async function sendMessage(){
+
+  if(generating){
+
+    cancelled = true;
+
+    try{
+
+      generationControl?.abortSignal?.();
+
+    }catch{}
+
+    setStatus("Deteniendo…","busy");
+
+    return;
+
+  }
+
+  if(loading) return;
+
+  const text = input.value.trim();
+
+  if(!text) return;
+
+  if(!ready || !engine){
+
+    $("installer").classList.remove("hidden");
+
+    $("installer").scrollIntoView({
+
+      behavior:"smooth"
+
+    });
+
+    setStatus("Primero inicia Aion");
+
+    return;
+
+  }
+
+  generating = true;
+
+  cancelled = false;
+
+  generationControl = null;
+
+  controls();
+
+  input.value = "";
+
+  input.style.height = "auto";
+
+  addMessage("user",text);
+
+  const output = addMessage(
+
+    "assistant",
+
+    "Pensando…"
+
+  );
+
+  setStatus("Generando respuesta…","busy");
+
+  let accumulated = "";
+
+  let lastUpdate = 0;
+
+  const started = performance.now();
+
+  const maxTokens = Number($("length").value);
+
+  try{
+
+    const prompt = await buildPrompt(
+
+      text,
+
+      maxTokens
+
+    );
+
+    if(cancelled){
+
+      throw new Error("Cancelado.");
+
+    }
+
+    const response = await engine.createCompletion(
+
+      prompt,
+
+      {
+
+        nPredict:maxTokens,
+
+        useCache:false,
+
+        sampling:{
+
+          temp:Number($("temperature").value),
+
+          top_k:30,
+
+          top_p:0.85,
+
+          penalty_repeat:1.08
+
+        },
+
+        onNewToken:(
+
+          token,
+
+          piece,
+
+          currentText,
+
+          control
+
+        )=>{
+
+          generationControl = control;
+
+          if(typeof currentText === "string"){
+
+            accumulated = currentText;
+
+          }
+
+          if(
+
+            cancelled ||
+
+            accumulated.includes("<|im_end|>") ||
+
+            accumulated.includes("<|im_start|>") ||
+
+            accumulated.includes("<|endoftext|>")
+
+          ){
+
+            control?.abortSignal?.();
+
+          }
+
+          const now = performance.now();
+
+          if(now-lastUpdate < 100){
+
+            return;
+
+          }
+
+          lastUpdate = now;
+
+          const visible = cleanText(accumulated);
+
+          if(visible){
+
+            output.textContent = visible;
+
+            scrollDown();
+
+          }
+
+        }
+
+      }
+
+    );
+
+    const answer = cleanText(
+
+      response || accumulated
+
+    ).trim();
+
+    if(!answer){
+
+      throw new Error(
+
+        "El modelo no generó texto visible."
+
+      );
+
+    }
+
+    renderText(output,answer);
+
+    conversation.push(
+
+      {
+
+        role:"user",
+
+        content:text
+
+      },
+
+      {
+
+        role:"assistant",
+
+        content:answer
+
+      }
+
+    );
+
+    conversation = conversation.slice(-60);
+
+    saveChat();
+
+    const elapsed = (
+
+      (performance.now()-started)/1000
+
+    ).toFixed(1);
+
+    setStatus(
+
+      cancelled
+
+        ? "Generación detenida"
+
+        : "Aion operativo · " + elapsed + " s",
+
+      "ready"
+
+    );
+
+    log("Generación: " + elapsed + " segundos");
+
+  }catch(error){
+
+    if(cancelled){
+
+      output.textContent =
+
+        cleanText(accumulated) ||
+
+        "Generación detenida.";
+
+      setStatus("Aion operativo","ready");
+
+    }else{
+
+      const detail = errorText(error);
+
+      output.textContent =
+
+        "Error de generación:\n" + detail;
+
+      output.style.color = "#ff7e94";
+
+      setStatus("Error neuronal","error");
+
+      log(detail);
+
+      if(
+
+        /aborted|out of memory|memory access|unreachable|runtimeerror/i
+
+          .test(detail)
+
+      ){
+
+        await releaseEngine();
+
+        $("installer").classList.remove("hidden");
+
+        $("start").textContent = "Reiniciar Aion";
+
+      }
+
+    }
+
+  }finally{
+
+    generating = false;
+
+    generationControl = null;
+
+    controls();
+
+    scrollDown();
+
+  }
+
+}
+
+// =====================================================
+// IMPORTACIÓN MANUAL
+// =====================================================
+
+$("importModel").onclick = ()=>{
+
+  $("fileModel").click();
+
+};
+
+$("importJS").onclick = ()=>{
+
+  $("fileJS").click();
+
+};
+
+$("importWasm").onclick = ()=>{
+
+  $("fileWasm").click();
+
+};
+
+$("fileModel").onchange = async event=>{
+
+  const file = event.target.files?.[0];
+
+  if(!file || loading || generating) return;
+
+  try{
+
+    hideError();
+
+    await validateGGUF(file);
+
+    sessionModel = file;
+
+    const saved = await dbSave("model",file);
+
+    if(saved){
+
+      await dbSave("modelInfo",{
+
+        name:file.name,
+
+        size:file.size
+
+      });
+
+    }
+
+    markComponent(
+
+      "modelState",
+
+      true,
+
+      (file.size/1048576).toFixed(0) + " MB ✓"
+
+    );
+
+    setStatus("Modelo seleccionado");
+
+    $("start").textContent = "Iniciar Aion";
+
+    log("Modelo GGUF importado");
+
+  }catch(error){
+
+    showError(errorText(error));
+
+  }
+
+  event.target.value = "";
+
+};
+
+$("fileJS").onchange = async event=>{
+
+  const file = event.target.files?.[0];
+
+  if(!file || loading || generating) return;
+
+  try{
+
+    hideError();
+
+    // El módulo importado se ejecutará al iniciar.
+    // Solo deben utilizarse archivos de confianza.
+
+    const source = await file.text();
+
+    if(!source.includes("Wllama")){
+
+      throw new Error(
+
+        "El archivo no parece contener Wllama."
+
+      );
+
+    }
+
+    sessionJS = source;
+
+    await dbSave("js231",source);
+
+    markComponent(
+
+      "jsState",
+
+      true,
+
+      "Importado"
+
+    );
+
+    setStatus("JavaScript seleccionado");
+
+    log("Módulo JavaScript importado");
+
+  }catch(error){
+
+    showError(errorText(error));
+
+  }
+
+  event.target.value = "";
+
+};
+
+$("fileWasm").onchange = async event=>{
+
+  const file = event.target.files?.[0];
+
+  if(!file || loading || generating) return;
+
+  try{
+
+    hideError();
+
+    await validateWasm(file);
+
+    sessionWasm = file;
+
+    await dbSave("wasm231",file);
+
+    markComponent(
+
+      "wasmState",
+
+      true,
+
+      "Importado"
+
+    );
+
+    setStatus("WebAssembly seleccionado");
+
+    log("WASM importado");
+
+  }catch(error){
+
+    showError(errorText(error));
+
+  }
+
+  event.target.value = "";
+
+};
+
+// =====================================================
+// GESTIÓN DE ARCHIVOS
+// =====================================================
+
+async function inspectStorage(){
+
+  const js = sessionJS || await dbRead("js231");
+
+  const wasm = sessionWasm || await dbRead("wasm231");
+
+  const info = await dbRead("modelInfo");
+
+  if(js){
+
+    markComponent("jsState",true,"Disponible ✓");
+
+  }
+
+  if(wasm){
+
+    markComponent("wasmState",true,"Disponible ✓");
+
+  }
+
+  if(sessionModel || info){
+
+    const bytes = sessionModel?.size || info.size;
+
+    markComponent(
+
+      "modelState",
+
+      true,
+
+      (bytes/1048576).toFixed(0) + " MB ✓"
+
+    );
+
+    $("start").textContent = "Iniciar Aion";
+
+  }
+
+  try{
+
+    if(navigator.storage?.estimate){
+
+      const storage = await navigator.storage.estimate();
+
+      $("storageInfo").textContent =
+
+        "Almacenamiento utilizado: " +
+
+        ((storage.usage || 0)/1048576).toFixed(1) +
+
+        " MB";
+
+    }
+
+  }catch{}
+
+}
+
+$("deleteModel").onclick = async ()=>{
+
+  if(generating || loading) return;
+
+  try{
+
+    await releaseEngine();
+
+    sessionModel = null;
+
+    await dbRemove("model");
+
+    await dbRemove("modelInfo");
+
+    markComponent("modelState",false);
+
+    $("installer").classList.remove("hidden");
+
+    $("settings").classList.add("hidden");
+
+    $("start").textContent = "Instalar e iniciar Aion";
+
+    $("progressBox").classList.add("hidden");
+
+    hideError();
+
+    setStatus("Modelo eliminado");
+
+  }catch(error){
+
+    showError(errorText(error));
+
+  }
+
+};
+
+$("deleteEngine").onclick = async ()=>{
+
+  if(generating || loading) return;
+
+  try{
+
+    await releaseEngine();
+
+    sessionJS = null;
+
+    sessionWasm = null;
+
+    sessionVersion = null;
+
+    await dbRemove("js231");
+
+    await dbRemove("wasm231");
+
+    await dbRemove("version");
+
+    markComponent("jsState",false);
+
+    markComponent("wasmState",false);
+
+    $("installer").classList.remove("hidden");
+
+    $("settings").classList.add("hidden");
+
+    $("progressBox").classList.add("hidden");
+
+    hideError();
+
+    setStatus("Motor eliminado");
+
+  }catch(error){
+
+    showError(errorText(error));
+
+  }
+
+};
+
+$("unload").onclick = async ()=>{
+
+  if(generating || loading) return;
+
+  await releaseEngine();
+
+  $("installer").classList.remove("hidden");
+
+  $("settings").classList.add("hidden");
+
+  $("progressBox").classList.add("hidden");
+
+  $("start").textContent = "Iniciar Aion";
+
+  hideError();
+
+  setStatus("Motor apagado");
+
+  log("Motor apagado manualmente");
+
+};
+
+// =====================================================
+// CONVERSACIONES
+// =====================================================
+
+function clearConversation(){
+
+  if(loading || generating) return;
+
+  conversation = [];
+
+  saveChat();
+
+  $("messages").replaceChildren();
+
+  $("welcome").classList.remove("hidden");
+
+  $("suggestions").classList.remove("hidden");
+
+  $("settings").classList.add("hidden");
+
+  chat.scrollTop = 0;
+
+}
+
+$("newChat").onclick = clearConversation;
+
+$("clearChat").onclick = clearConversation;
+
+$("exportChat").onclick = ()=>{
+
+  const text = conversation.map(item=>{
+
+    return (
+
+      item.role === "user"
+
+        ? "Usuario"
+
+        : "Soso-AI Aion"
+
+    ) + ":\n" + item.content;
+
+  }).join("\n\n-----------------\n\n");
+
+  const blob = new Blob(
+
+    [text],
+
+    {type:"text/plain;charset=utf-8"}
+
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+
+  link.href = url;
+
+  link.download = "Soso-AI-Aion.txt";
+
+  link.click();
+
+  setTimeout(()=>{
+
+    URL.revokeObjectURL(url);
+
+  },1000);
+
+};
+
+// =====================================================
+// BOTONES Y EVENTOS
+// =====================================================
+
+$("start").onclick = startAI;
+
+$("send").onclick = sendMessage;
+
+$("cancel").onclick = ()=>{
+
+  cancelled = true;
+
+  controller?.abort();
+
+  setStatus("Cancelando…");
+
+};
+
+$("settingsOpen").onclick = ()=>{
+
+  $("settings").classList.remove("hidden");
+
+  inspectStorage();
+
+};
+
+$("settingsClose").onclick = ()=>{
+
+  $("settings").classList.add("hidden");
+
+};
+
+$("diagnostic").onclick = ()=>{
+
+  $("diag").classList.toggle("hidden");
+
+  $("diag").textContent = diagnostics.join("\n");
+
+};
+
+$("settings").onclick = event=>{
+
+  if(event.target === $("settings")){
+
+    $("settings").classList.add("hidden");
+
+  }
+
+};
+
+input.addEventListener("input",()=>{
+
+  input.style.height = "auto";
+
+  input.style.height =
+
+    Math.min(input.scrollHeight,140) + "px";
+
+});
+
+input.addEventListener("keydown",event=>{
+
+  if(
+
+    event.key === "Enter" &&
+
+    !event.shiftKey &&
+
+    !event.isComposing
+
+  ){
+
+    event.preventDefault();
+
+    if(!generating){
+
+      sendMessage();
+
+    }
+
+  }
+
+});
+
+document.querySelectorAll("[data-prompt]")
+
+  .forEach(button=>{
+
+    button.onclick = ()=>{
+
+      input.value = button.dataset.prompt;
+
+      if(ready){
+
+        sendMessage();
+
+      }else{
+
+        input.focus();
+
+        setStatus("Primero inicia Aion");
+
+      }
+
+    };
+
+  });
+
+// =====================================================
+// INICIO DE LA INTERFAZ
+// =====================================================
+
+log("Soso-AI Aion v1.0.0");
+
+log("Interfaz preparada");
+
+log(
+
+  "WebAssembly: " +
+
+  (typeof WebAssembly !== "undefined")
+
+);
+
+log(
+
+  "Workers: " +
+
+  (typeof Worker !== "undefined")
+
+);
+
+log(
+
+  "IndexedDB: " +
+
+  ("indexedDB" in window)
+
+);
+
+log(
+
+  "Núcleos: " +
+
+  (navigator.hardwareConcurrency || "?")
+
+);
+
+if(conversation.length){
+
+  for(const item of conversation){
+
+    addMessage(
+
+      item.role,
+
+      item.content
+
+    );
+
+  }
+
+  chat.scrollTop = 0;
+
+}
+
+controls();
+
+inspectStorage().catch(error=>{
+
+  log(errorText(error));
+
+});
+
+// No se inicia ninguna descarga automática.
+// No se crea el motor hasta pulsar Iniciar.
+// No se realizan llamadas a servicios de IA externos.
+
+</script>
+
+</body>
+</html>
