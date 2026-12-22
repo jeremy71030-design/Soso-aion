@@ -2760,21 +2760,7 @@ async function sendMessage(){
 
           }
 
-          if(
-
-            cancelled ||
-
-            accumulated.includes("<|im_end|>") ||
-
-            accumulated.includes("<|im_start|>") ||
-
-            accumulated.includes("<|endoftext|>")
-
-          ){
-
-            control?.abortSignal?.();
-
-          }
+          if(cancelled){ control?.abortSignal?.(); }
 
           const now = performance.now();
 
