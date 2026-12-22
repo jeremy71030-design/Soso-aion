@@ -2386,9 +2386,9 @@ async function startAI(){
 
         n_threads:1,
 
-        n_batch:32,
+        n_batch:CONTEXT,
 
-        n_ubatch:32
+        n_ubatch:128
 
       }
 
@@ -2407,7 +2407,7 @@ async function startAI(){
 
     $("start").textContent = "Iniciar Aion";
 
-    log("Modelo neuronal preparado");
+    log("Modelo neuronal preparado · v4 · n_batch " + CONTEXT);
 
     input.focus();
 
